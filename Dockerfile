@@ -1,4 +1,4 @@
-FROM alpine:3.25.0 AS builder
+FROM alpine:3.25.1 AS builder
 
 RUN apk add --no-cache \
     build-base \
@@ -6,7 +6,7 @@ RUN apk add --no-cache \
     perl-app-cpanminus \
  && cpanm --notest JSON::Schema::Modern
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 WORKDIR /harness
 
 RUN apk add --no-cache \
